@@ -9,6 +9,8 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/vmware/vcf-sdk-go/vcf"
+
+	utils "github.com/vmware/terraform-provider-vcf/internal/resource_utils"
 )
 
 // VmfsDatastoreSchema this helper function extracts the VMFS Datastore schema, so that
@@ -30,7 +32,7 @@ func TryConvertToVmfsDatastoreSpec(object map[string]interface{}) (*vcf.VmfsData
 	if object == nil {
 		return nil, fmt.Errorf("cannot convert to VmfsDatastoreSpec, object is nil")
 	}
-	datastoreNames := object["datastore_names"].([]string)
+	datastoreNames := utils.ToStringSlice(object["datastore_names"].([]interface{}))
 	if len(datastoreNames) == 0 {
 		return nil, fmt.Errorf("cannot convert to VmfsDatastoreSpec, datastore_names is required")
 	}

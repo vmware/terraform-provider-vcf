@@ -12,6 +12,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 	"github.com/vmware/vcf-sdk-go/vcf"
 
+	utils "github.com/vmware/terraform-provider-vcf/internal/resource_utils"
 	validationutils "github.com/vmware/terraform-provider-vcf/internal/validation"
 )
 
@@ -62,7 +63,8 @@ func tryConvertToPortgroupSpec(object map[string]interface{}) (*vcf.PortgroupSpe
 		transportTypeString := transportType.(string)
 		result.TransportType = transportTypeString
 	}
-	if activeUplinks, ok := object["active_uplinks"].([]string); ok && !validationutils.IsEmpty(activeUplinks) {
+	activeUplinksRaw, _ := object["active_uplinks"].([]interface{})
+	if activeUplinks := utils.ToStringSlice(activeUplinksRaw); len(activeUplinks) > 0 {
 		result.ActiveUplinks = &activeUplinks
 	}
 
