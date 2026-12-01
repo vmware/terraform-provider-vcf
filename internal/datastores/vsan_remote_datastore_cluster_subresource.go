@@ -9,6 +9,8 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/vmware/vcf-sdk-go/vcf"
+
+	utils "github.com/vmware/terraform-provider-vcf/internal/resource_utils"
 )
 
 // VsanRemoteDatastoreClusterSchema this helper function extracts the VSAN Datastore Cluster
@@ -30,7 +32,7 @@ func TryConvertToVSANRemoteDatastoreClusterSpec(object map[string]interface{}) (
 	if object == nil {
 		return nil, fmt.Errorf("cannot convert to VSANRemoteDatastoreClusterSpec, object is nil")
 	}
-	datastoreUuids := object["datastore_uuids"].([]string)
+	datastoreUuids := utils.ToStringSlice(object["datastore_uuids"].([]interface{}))
 	if len(datastoreUuids) == 0 {
 		return nil, fmt.Errorf("cannot convert to VSANRemoteDatastoreClusterSpec, datastore_uuids is required")
 	}
